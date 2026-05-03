@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BolaController : MonoBehaviour
 {
+    public int monedas = 0;
     private Rigidbody rb;
 
     void Start()
@@ -21,7 +22,13 @@ public class BolaController : MonoBehaviour
     {
         if (other.gameObject.name == "Meta")
         {
-            Debug.Log("[BolaController] Meta alcanzada!");
+            Debug.Log("[BolaController] Meta alcanzada!\n\nHas recogido " + monedas + " monedas.");
+        }
+        else if(other.gameObject.name == "Coin")
+        {
+            other.gameObject.SetActive(false); // Desactiva la moneda al recogerla
+            Debug.Log("[BolaController] Moneda recogida!");
+            monedas++;
         }
     }
 }

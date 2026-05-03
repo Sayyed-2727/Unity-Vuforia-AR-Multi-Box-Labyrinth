@@ -46,18 +46,29 @@ public class MetaScript : MonoBehaviour
 
     private void MostrarVictoria()
     {
-        // Mostrar texto
+        int totalCoins = 0;
+
+        // Buscar la bola y obtener sus monedas
+        GameObject bola = GameObject.FindGameObjectWithTag("Esfera");
+        if (bola != null)
+        {
+            BolaController controller = bola.GetComponent<BolaController>();
+            if (controller != null)
+                totalCoins = controller.monedas;
+        }
+
+        // Mostrar texto con monedas recogidas
         if (textoVictoria != null)
         {
             textoVictoria.gameObject.SetActive(true);
-            textoVictoria.text = "¡¡NIVEL COMPLETADO!!";
+            textoVictoria.text = "¡¡NIVEL COMPLETADO!!\nMonedas recogidas: " + totalCoins;
         }
 
         // Reproducir sonido
         if (sonidoVictoria != null && audioSource != null)
             audioSource.PlayOneShot(sonidoVictoria);
 
-        Debug.Log("¡Meta alcanzada!");
+        Debug.Log("¡Meta alcanzada! Monedas recogidas: " + totalCoins);
     }
 
     // Update is called once per frame
