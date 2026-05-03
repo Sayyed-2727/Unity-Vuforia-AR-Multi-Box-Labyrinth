@@ -3,11 +3,24 @@ using UnityEngine;
 public class BolaController : MonoBehaviour
 {
     public int monedas = 0;
+
+    [Header("Sonido Moneda")]
+    public AudioClip sonidoMoneda;
+
     private Rigidbody rb;
+    private AudioSource audioSource;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 0f;
+        }
     }
 
 
@@ -20,15 +33,19 @@ public class BolaController : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.name == "Meta")
+        if (other.CompareTag("Meta"))
         {
             Debug.Log("[BolaController] Meta alcanzada!\n\nHas recogido " + monedas + " monedas.");
         }
-        else if(other.gameObject.name == "Coin")
+        else if (other.CompareTag("moneda"))
         {
-            other.gameObject.SetActive(false); // Desactiva la moneda al recogerla
-            Debug.Log("[BolaController] Moneda recogida!");
             monedas++;
+
+            if (sonidoMoneda != null && audioSource != null)
+                audioSource.PlayOneShot(sonidoMoneda);
+
+            other.gameObject.SetActive(false); // Desactiva solo esa moneda
+            Debug.Log("[BolaController] Moneda recogida! Total: " + monedas);
         }
     }
 }
