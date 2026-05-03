@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QCARConfig>
+    <Tracking>
+        <ImageTarget name="MarcaLaberintoMultinivel.Left" size="0.060000 0.119832"/>
+        <ImageTarget name="MarcaLaberintoMultinivel.Front" size="0.090000 0.120057"/>
+        <ImageTarget name="MarcaLaberintoMultinivel.Right" size="0.060000 0.119494"/>
+        <ImageTarget name="MarcaLaberintoMultinivel.Top" size="0.090000 0.059831"/>
+        <ImageTarget name="MarcaLaberintoMultinivel.Bottom" size="0.090000 0.059831"/>
+        <ImageTarget name="MarcaLaberintoMultinivel.Back" size="0.090000 0.120396"/>
+        <MultiTarget name="MarcaLaberintoMultinivelFinal">
+            <Part name="MarcaLaberintoMultinivel.Left" translation="-0.04500000178813934 0 0" rotation="AD: 0 1 0 -90"/>
+            <Part name="MarcaLaberintoMultinivel.Right" translation="0.04500000178813934 0 0" rotation="AD: 0 1 0 90"/>
+            <Part name="MarcaLaberintoMultinivel.Front" translation="0 0 0.029999999329447746" rotation="AD: 1 0 0 0"/>
+            <Part name="MarcaLaberintoMultinivel.Back" translation="0 0 -0.029999999329447746" rotation="AD: 0 1 0 180"/>
+            <Part name="MarcaLaberintoMultinivel.Top" translation="0 0.05999999865889549 0" rotation="AD: 1 0 0 -90"/>
+            <Part name="MarcaLaberintoMultinivel.Bottom" translation="0 -0.05999999865889549 0" rotation="AD: 1 0 0 90"/>
+        </MultiTarget>
+    </Tracking>
+</QCARConfig>
