@@ -15,3 +15,5 @@
 .vscode/
 QCAR/
 Assets/Editor/Migration/
+# Ignore large Unity package archives
+Packages/*.tgz
