@@ -6,7 +6,7 @@ public class Gravity_AR : MonoBehaviour
 
     [Header("Gravity Settings")]
     [Range(1f, 15f)]
-    public float gravityStrength = 3f;   // Reduce this to make the ball move slower
+    public float gravityStrength = 3f;  
 
     void Update()
     {
