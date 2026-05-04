@@ -1,18 +1,19 @@
 using UnityEngine;
+using System.Collections;
 
 public class BolaController : MonoBehaviour
 {
     public int monedas = 0;
-
     [Header("Sonido Moneda")]
     public AudioClip sonidoMoneda;
-
     private Rigidbody rb;
     private AudioSource audioSource;
+    Vector3 initialPosition;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        initialPosition = transform.position;
 
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
@@ -44,8 +45,17 @@ public class BolaController : MonoBehaviour
             if (sonidoMoneda != null && audioSource != null)
                 audioSource.PlayOneShot(sonidoMoneda);
 
-            other.gameObject.SetActive(false); // Desactiva solo esa moneda
+            other.gameObject.SetActive(false);
             Debug.Log("[BolaController] Moneda recogida! Total: " + monedas);
+        }
+        else if(other.CompareTag("Enemy"))
+        {
+            Debug.Log("[BolaController] You've hit an enemy. Reiniciando posición.");
+
+            rb.position = initialPosition;
+            rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+
         }
     }
 }
